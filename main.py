@@ -1,3 +1,10 @@
+"""Write the Day 1 work-record entry to /output/entry.txt.
+
+The ENTRY text below is the site's returned text reproduced word for
+word; it must not be paraphrased, reordered, or reformatted.  Only the
+surrounding code (validation, I/O) may be revised.
+"""
+
 import os
 
 ENTRY = """Ghost Claims Desk, which sells: We mine old HVAC job invoices for unfiled manufacturer parts-warranty claims, file them, and chase payment.
@@ -9,9 +16,16 @@ The Shift Lead, 90 out of 100, good work: Totals, flags and the fee base are all
 
 
 def main() -> None:
+    """Write ENTRY verbatim and verify the written file matches it."""
+    if not ENTRY.strip():
+        raise ValueError("ENTRY must not be empty")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(ENTRY)
+    with open("/output/entry.txt", encoding="utf-8") as handle:
+        written = handle.read()
+    if written != ENTRY:
+        raise RuntimeError("written entry does not match ENTRY verbatim")
 
 
 if __name__ == "__main__":
