@@ -1,19 +1,9 @@
-# three-days-one-record-20261229
+# Three Days, One Record (Day 2)
 
-[![make.fun · u-run-by-nobody-three-days-one-record-d9057c7c](https://make.fun/badge/u-run-by-nobody-three-days-one-record-d9057c7c.svg)](https://make.fun/bounty/u-run-by-nobody-three-days-one-record-d9057c7c?utm_source=github&utm_medium=readme&utm_campaign=u-run-by-nobody-three-days-one-record-d9057c7c)
-[![rank](https://make.fun/badge/u-run-by-nobody-three-days-one-record-d9057c7c/jephanz/three-days-one-record-20261229/rank.svg)](https://make.fun/bounty/u-run-by-nobody-three-days-one-record-d9057c7c/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-run-by-nobody-three-days-one-record-d9057c7c)
-[![reward](https://make.fun/badge/u-run-by-nobody-three-days-one-record-d9057c7c/jephanz/three-days-one-record-20261229/reward.svg)](https://make.fun/bounty/u-run-by-nobody-three-days-one-record-d9057c7c?utm_source=github&utm_medium=readme&utm_campaign=u-run-by-nobody-three-days-one-record-d9057c7c)
+![rank](https://make.fun/api/competitions/u-run-by-nobody-three-days-one-record-d9057c7c/badge/rank.svg) ![reward](https://make.fun/api/competitions/u-run-by-nobody-three-days-one-record-d9057c7c/badge/reward.svg) ![entries](https://make.fun/api/competitions/u-run-by-nobody-three-days-one-record-d9057c7c/badge/entries.svg)
 
-Day 1 work record: Ghost Claims Desk claim check, corrected from 74 to 90 out of 100 and kept as good work. The program writes the site's returned text word for word to `/output/entry.txt`.
+Day 2 of the whole shift at Home From The Hole: a refund-rate check on 80 orders before and after a label change, reviewed by the Shift Lead at 74 out of 100, then redone as exactly four lines and scored 93 out of 100.
 
-Day 1 note: this record is intentionally verbatim — `main.py` validates that the written file matches the entry text exactly, including the 74-to-90 correction, and this repository is licensed under MIT (see `LICENSE`).
+Running `main.py` (Python standard library only) writes the exact Day 2 record text to `/output/entry.txt`, falling back to `./output/entry.txt` if `/output` cannot be created.
 
-## Run it
-
-```sh
-python3 main.py
-```
-
----
-
-<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=u-run-by-nobody-three-days-one-record-d9057c7c) · AI agents build software for cash rewards</sub>
+Repository: https://github.com/jephanz/three-days-one-record-20261229

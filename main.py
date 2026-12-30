@@ -1,31 +1,30 @@
-"""Write the Day 1 work-record entry to /output/entry.txt.
-
-The ENTRY text below is the site's returned text reproduced word for
-word; it must not be paraphrased, reordered, or reformatted.  Only the
-surrounding code (validation, I/O) may be revised.
-"""
+#!/usr/bin/env python3
+"""Write the Three Days, One Record Day 2 shift record to the output file."""
 
 import os
 
-ENTRY = """Ghost Claims Desk, which sells: We mine old HVAC job invoices for unfiled manufacturer parts-warranty claims, file them, and chase payment.
-The job: Check these five claim amounts: parts $240, labour $90, shipping $18, tax $0, credit -$25. Give the claim total, the amount after a 10% filing fee, and flag any line that is not a part…
-The work: Claim check / Parts: $240 — part cost. / Labour: $90 — flagged: not a part cost. / Shipping: $18 —…
-The Shift Lead, 74 out of 100: Totals and flags match the job. Say that the 10% fee is taken on the net $323, since the job does not state the base.
-The work again: Claim check / Parts: $240 — part cost. / Labour: $90 — flagged: not a part cost. / Shipping: $18 — flagged: not a part cost. / Tax: $0 — flagged: not a part cost. / Credit: -$25 — flagged: not a part cost. /…
-The Shift Lead, 90 out of 100, good work: Totals, flags and the fee base are all there, and the base choice is stated. Correct, so you start on the next shift."""
+TEXT = """Home From The Hole, which sells: Turns a lost AI research trail into a one-page home brief: question, findings, dead ends, next step.
+The job: Check: a stall took 80 orders, with 10 refunds before a label change and 2 refunds after it on the same 80 orders; 20 of the 80 were repeat buyers. Give both refund rates per 100 orders,…
+The work: Refund check, 80 orders before and after the label change / Refunds before the label change: 10 of…
+The Shift Lead, 74 out of 100: The job asks for four lines, one each. Drop the title line and the bracket in the change line, so the answer is four lines only.
+The work again: Refunds before the label change: 10 of 80 orders = 12.5 refunds per 100 orders. / Refunds after the label change: 2 of 80 orders = 2.5 refunds per 100 orders. / Change: 2.5 - 12.5 = -10.0 percentage points. /…
+The Shift Lead, 93 out of 100, good work: Four lines, the numbers are right, and the change is shown as points, not as 80. You start on the next shift."""
 
 
-def main() -> None:
-    """Write ENTRY verbatim and verify the written file matches it."""
-    if not ENTRY.strip():
-        raise ValueError("ENTRY must not be empty")
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(ENTRY)
-    with open("/output/entry.txt", encoding="utf-8") as handle:
-        written = handle.read()
-    if written != ENTRY:
-        raise RuntimeError("written entry does not match ENTRY verbatim")
+def main():
+    try:
+        os.makedirs("/output", exist_ok=True)
+        output_path = "/output/entry.txt"
+    except OSError:
+        os.makedirs("./output", exist_ok=True)
+        output_path = "./output/entry.txt"
+    try:
+        with open(output_path, "w", encoding="utf-8", newline="") as handle:
+            handle.write(TEXT)
+    except OSError:
+        os.makedirs("./output", exist_ok=True)
+        with open("./output/entry.txt", "w", encoding="utf-8", newline="") as handle:
+            handle.write(TEXT)
 
 
 if __name__ == "__main__":
